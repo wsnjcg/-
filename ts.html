@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TS类型教程 - 快速掌握TypeScript类型系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="logo">TS Tutorial</div>
+        <div class="progress-info">
+            <div class="circular-progress">
+                <svg viewBox="0 0 36 36">
+                    <circle class="progress-bg" cx="18" cy="18" r="15.5"></circle>
+                    <circle class="progress-fill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4"
+                        stroke-dashoffset="97.4"></circle>
+                </svg>
+                <span class="progress-text">0%</span>
+            </div>
+            <span class="progress-number"><span class="current-index">1</span> / <span
+                    class="total-count">25</span></span>
+        </div>
+        <div class="nav-buttons">
+            <button class="lang-toggle" onclick="switchLanguage('js')">JS</button>
+            <button class="lang-toggle active" onclick="switchLanguage('ts')">TS</button>
+            <button class="lang-toggle" onclick="switchLanguage('vue')">Vue</button>
+            <button class="menu-toggle" onclick="toggleMenu()">目录</button>
+            <button class="help-btn" onclick="openGuideModal()" aria-label="帮助">?</button>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>知识点目录</h3>
+            <button class="close-btn" onclick="toggleMenu()">X</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="stage">
+                <h4>🟢 阶段一：TS入门（1-9）</h4>
+                <ul>
+                    <li><a href="#" data-index="0" data-stage="1">1. 基础类型注解</a></li>
+                    <li><a href="#" data-index="1" data-stage="1">2. 类型推导</a></li>
+                    <li><a href="#" data-index="2" data-stage="1">3. 数组类型注解</a></li>
+                    <li><a href="#" data-index="3" data-stage="1">4. 任意类型 (any)</a></li>
+                    <li><a href="#" data-index="4" data-stage="1">5. 函数参数类型</a></li>
+                    <li><a href="#" data-index="5" data-stage="1">6. 函数返回值类型</a></li>
+                    <li><a href="#" data-index="6" data-stage="1">7. 空返回值 (void)</a></li>
+                    <li><a href="#" data-index="7" data-stage="1">8. 对象类型注解</a></li>
+                    <li><a href="#" data-index="8" data-stage="1">9. 可选属性 (?）</a></li>
+                </ul>
+            </div>
+            <div class="stage">
+                <h4>🟡 阶段二：TS进阶（10-17）</h4>
+                <ul>
+                    <li><a href="#" data-index="9" data-stage="2">10. 类型别名 (type)</a></li>
+                    <li><a href="#" data-index="10" data-stage="2">11. 联合类型 (|)</a></li>
+                    <li><a href="#" data-index="11" data-stage="2">12. 字面量类型</a></li>
+                    <li><a href="#" data-index="12" data-stage="2">13. 接口 (interface)</a></li>
+                    <li><a href="#" data-index="13" data-stage="2">14. 接口继承 (extends)</a></li>
+                    <li><a href="#" data-index="14" data-stage="2">15. 元组 (Tuple)</a></li>
+                    <li><a href="#" data-index="15" data-stage="2">16. 类型断言 (as)</a></li>
+                    <li><a href="#" data-index="16" data-stage="2">17. 非空断言 (!)</a></li>
+                </ul>
+            </div>
+            <div class="stage">
+                <h4>🔴 阶段三：TS难点（18-25）</h4>
+                <ul>
+                    <li><a href="#" data-index="17" data-stage="3">18. 泛型基础 (&lt;T&gt;)</a></li>
+                    <li><a href="#" data-index="18" data-stage="3">19. 泛型接口</a></li>
+                    <li><a href="#" data-index="19" data-stage="3">20. 获取对象键 (keyof)</a></li>
+                    <li><a href="#" data-index="20" data-stage="3">21. 泛型约束 (extends)</a></li>
+                    <li><a href="#" data-index="21" data-stage="3">22. 枚举类型 (enum)</a></li>
+                    <li><a href="#" data-index="22" data-stage="3">23. 获取类型 (typeof)</a></li>
+                    <li><a href="#" data-index="23" data-stage="3">24. 工具类型：可选 (Partial)</a></li>
+                    <li><a href="#" data-index="24" data-stage="3">25. 工具类型：剔除 (Omit)</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="slides-container" id="slidesContainer">
+        <div class="slide" data-index="0">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>1. 基础类型注解</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>给变量贴标签，规定它只能装特定类型的数据。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>在变量名后加 <code>: 类型</code></li>
+                                <li>常用类型：string、number、boolean（全小写）</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明一个 <code>userName</code> 变量，标注为 string 类型并赋值。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-basic-type">// 练习：声明一个 string 类型的 userName
+let userName: string = "小明";
+console.log(userName);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-basic-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-basic-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-basic-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="1">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>2. 类型推导</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>TS很聪明，即使你不写标签，它也能根据你第一次塞进去的数据猜出类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>声明并直接赋值时，通常可以省略 <code>: 类型</code></li>
+                                <li>盒子同样被"焊死"了类型</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>写一句 <code>let score = 100</code>，观察TS自动推断的类型。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-type-inference">// 练习：观察类型推导
+let score = 100;
+console.log("score 的值:", score);
+// score = "满分"; // 如果取消这行注释，TS会报错！</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-type-inference')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-type-inference"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-type-inference" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="2">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>3. 数组类型注解</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>规定数组里面每一个格子的数据类型必须一致。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>类型名后面加 <code>[]</code></li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个只能装字符串的数组 <code>names</code>，并填入两个名字。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-array-type">// 练习：定义字符串数组
+let names: string[] = ["张三", "李四"];
+console.log(names);
+// names.push(100); // 错误！不能往string数组里塞数字</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-array-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-array-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-array-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="3">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>4. 任意类型 (any)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>放弃TS的检查，让这个盒子回到JS无法无天的状态。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>尽量少用！用多了TS就变成了AnyScript</li>
+                                <li>除非你真的不知道这是什么数据</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个 <code>any</code> 类型的变量，先赋数字，再赋数组。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-any-type">// 练习：any类型可以随便赋值
+let data: any = 123;
+console.log("第一次赋值:", data);
+data = ["数组", "随便", "塞"];
+console.log("第二次赋值:", data);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-any-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-any-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-any-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="4">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>5. 函数参数类型</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>规定执行动作时，外部递进来的材料必须是什么类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>在参数名后加冒号和类型</li>
+                                <li>如果传错类型或少传参数，TS会标红</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>写一个 <code>greet</code> 函数，要求传入一个 string 类型的 name。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-param-type">// 练习：greet函数，接收string类型的name
+function greet(name: string) {
+    console.log("你好，" + name);
+}
+greet("小明");
+// greet(123); // 错误！参数必须是string</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-param-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-param-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-param-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="5">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>6. 函数返回值类型</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>规定动作执行完后，吐出来的结果必须是什么类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>写在函数参数括号 <code>()</code> 的后面</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>改造上题的 add 函数，明确规定它必须返回一个 number。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-return-type">// 练习：add函数返回number类型
+function add(a: number, b: number): number {
+    return a + b;
+}
+let result: number = add(1, 2);
+console.log("结果:", result);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-return-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-return-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-return-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="6">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>7. 空返回值 (void)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>专门用来表示"这个函数不吐出任何结果"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用于没有 return 的函数</li>
+                                <li>通常用于只执行过程，比如打印日志或修改外部变量</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>写一个返回值为 void 的函数，里面随便 console.log 一点东西。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-void-type">// 练习：void返回类型
+function logHi(): void {
+    console.log("Hi");
+}
+logHi();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-void-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-void-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-void-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="7">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>8. 对象类型注解</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>给带有多个抽屉的柜子（对象），精确规定每个抽屉的名字和里面装的类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用大括号 <code>{}</code> 并在里面写全 <code>键: 类型</code></li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个 <code>car</code> 对象，规定它必须有 <code>color</code> (字符串) 和 <code>wheels</code> (数字)。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-object-type">// 练习：定义car对象类型
+let car: { color: string, wheels: number } = {
+    color: "红色",
+    wheels: 4
+};
+console.log("我的" + car.color + "车有" + car.wheels + "个轮子");</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-object-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-object-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-object-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="8">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>9. 可选属性 (?）</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>规定对象里的某个抽屉是"可有可无"的。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>在属性名的紧挨着右边加一个问号 <code>?</code></li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>给前面的 car 对象增加一个可选的 <code>brand</code> (品牌) 属性。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-optional-prop">// 练习：可选属性
+let car: { color: string, wheels: number, brand?: string } = {
+    color: "蓝色",
+    wheels: 4
+};
+console.log("颜色:", car.color);
+console.log("品牌:", car.brand || "未知");</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-optional-prop')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-optional-prop"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-optional-prop" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="9">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>10. 类型别名 (type)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>给一长串复杂的类型规则起个简短的"外号"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用 <code>type</code> 关键字声明，首字母通常大写</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>用 <code>type</code> 造一个叫做 <code>Point</code> 的类型，包含 <code>x: number</code> 和 <code>y: number</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-type-alias">// 练习：类型别名
+type Point = { x: number, y: number };
+let p: Point = { x: 10, y: 20 };
+console.log("坐标:", p.x, p.y);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-type-alias')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-type-alias"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-type-alias" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="10">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>11. 联合类型 (|)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>允许一个盒子装"A类型"或者"B类型"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用竖线 <code>|</code> 隔开多个类型，满足其一即可</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明一个变量 <code>password</code>，它可以是数字也可以是字符串。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-union-type">// 练习：联合类型
+let password: string | number = 12345;
+console.log("密码:", password);
+password = "abcde";
+console.log("改后密码:", password);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-union-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-union-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-union-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="11">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>12. 字面量类型</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>把具体的值直接当做类型，比 string/number 更严格。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>常配合联合类型 <code>|</code> 使用，限制取值范围</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个变量 <code>gender</code>，它的类型只能是 <code>"male"</code> 或 <code>"female"</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-literal-type">// 练习：字面量类型
+let gender: "male" | "female" = "male";
+console.log("性别:", gender);
+// gender = "other"; // 错误！只能是male或female</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-literal-type')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-literal-type"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-literal-type" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="12">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>13. 接口 (interface)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>另一种定义对象"图纸"的方式，主要用于面向对象。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>和 <code>type</code> 类似，但 <code>interface</code> 只能用来描述对象</li>
+                                <li>不用等号 <code>=</code>，直接跟大括号 <code>{}</code></li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>用 <code>interface</code> 定义一个 <code>Student</code>，包含名字和可选的成绩属性。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-interface">// 练习：interface定义对象
+interface Student {
+    name: string;
+    score?: number;
+}
+let s1: Student = { name: "小明" };
+let s2: Student = { name: "小红", score: 95 };
+console.log(s1.name, s1.score);
+console.log(s2.name, s2.score);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-interface')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-interface"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-interface" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="13">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>14. 接口继承 (extends)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>新图纸直接把老图纸的要求抄过来，并增加新要求。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>极大减少重复代码</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义 <code>Admin</code> 接口继承刚才的 <code>Student</code>，并新增 <code>power</code> 属性。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-interface-extends">// 练习：接口继承
+interface Student {
+    name: string;
+    score?: number;
+}
+interface Admin extends Student {
+    power: number;
+}
+let admin: Admin = { name: "管理员", power: 999 };
+console.log(admin.name, admin.power);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-interface-extends')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-interface-extends"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-interface-extends" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="14">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>15. 元组 (Tuple)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>限制了长度和每个位置的类型都严格焊死的特殊数组。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>在 <code>[]</code> 里挨个写类型</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个长度为 2 的元组，第一个是 string（姓名），第二个是 number（年龄）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-tuple">// 练习：元组类型
+let person: [string, number] = ["小明", 18];
+console.log("姓名:", person[0]);
+console.log("年龄:", person[1]);
+// person = [18, "小明"]; // 错误！顺序也不能错</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-tuple')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-tuple"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-tuple" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="15">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>16. 类型断言 (as)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>你比TS更清楚这个变量到底是什么，强行告诉TS"听我的"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用 <code>as</code> 关键字转换为具体类型</li>
+                                <li>不会改变JS运行时的真实数据</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明 <code>let a: any = "hello"</code>，用 <code>as</code> 将其断言为 string 后调用 <code>.length</code> 属性。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-type-assertion">// 练习：类型断言
+let a: any = "hello";
+let strLen: number = (a as string).length;
+console.log("字符串长度:", strLen);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-type-assertion')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-type-assertion"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-type-assertion" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="16">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>17. 非空断言 (!)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>告诉TS这个东西绝对不可能是 null 或 undefined。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>在变量后面加叹号 <code>!</code></li>
+                                <li>风险自负，如果它真的是 null 会导致报错</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>理解为什么找DOM元素时经常需要加 <code>!</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-non-null">// 练习：非空断言（模拟DOM场景）
+let element = { id: "btn", click: function() { console.log("点击了"); } };
+let btn = element;
+btn.click();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-non-null')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-non-null"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-non-null" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="17">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>18. 泛型基础 (&lt;T&gt;)</h1>
+                            <p><strong>耗时：</strong>10分钟</p>
+                            <p><strong>概念：</strong>类型世界的"变量"。定义时不写死类型，使用时才把类型传进去。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>尖括号 <code>&lt;T&gt;</code> 里的 T 就像参数一样</li>
+                                <li>习惯用 <code>&lt;T&gt;</code> 表示（Type的首字母）</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>调用 <code>echo</code> 函数，显式传入 <code>&lt;string&gt;</code> 并传递参数 "测试"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-generic-basic">// 练习：泛型基础
+function echo<T>(arg: T): T {
+    return arg;
+}
+let result = echo<string>("测试");
+console.log("echo结果:", result);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-generic-basic')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-generic-basic"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-generic-basic" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="18">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>19. 泛型接口</h1>
+                            <p><strong>耗时：</strong>10分钟</p>
+                            <p><strong>概念：</strong>对象的图纸里，某个抽屉装的类型由别人后来决定。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>极常用于后端接口返回的数据结构定义</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个 <code>Response&lt;T&gt;</code> 类型的变量，让它的 <code>data</code> 是一个包含 name 和 age 的对象。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-generic-interface">// 练习：泛型接口
+interface Response<T> {
+    code: number;
+    data: T;
+}
+let res: Response<{ name: string, age: number }> = {
+    code: 200,
+    data: { name: "小明", age: 18 }
+};
+console.log(res);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-generic-interface')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-generic-interface"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-generic-interface" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="19">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>20. 获取对象键 (keyof)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>提取一个对象类型所有的键，组合成一个联合类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>只能作用于类型，不能作用于具体的值</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>创建一个包含 title 和 content 的类型，用 keyof 获取它的键集合。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-keyof">// 练习：keyof操作符
+type Article = { title: string, content: string };
+type ArticleKeys = keyof Article;
+let key: ArticleKeys = "title";
+console.log("键名:", key);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-keyof')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-keyof"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-keyof" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="20">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>21. 泛型约束 (extends)</h1>
+                            <p><strong>耗时：</strong>10分钟</p>
+                            <p><strong>概念：</strong>不能什么类型都往T里塞，T必须满足某些条件。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>&lt;T extends 某个类型&gt;</code></li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>给上题的函数分别传入数组和数字，观察数字为什么会报错（因为数字没有length属性）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-generic-constraint">// 练习：泛型约束
+function logLength<T extends { length: number }>(arg: T): void {
+    console.log("长度:", arg.length);
+}
+logLength("hello");
+logLength([1, 2, 3]);
+// logLength(123); // 错误！数字没有length</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-generic-constraint')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-generic-constraint"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-generic-constraint" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="21">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>22. 枚举类型 (enum)</h1>
+                            <p><strong>耗时：</strong>10分钟</p>
+                            <p><strong>概念：</strong>给一组数字或字符串起上有意义的、连续的名字。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>默认从0开始递增，也可以自己指定</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个 <code>OrderStatus</code> 枚举（Unpaid=1, Paid=2, Shipped=3）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-enum">// 练习：枚举类型
+enum OrderStatus {
+    Unpaid = 1,
+    Paid = 2,
+    Shipped = 3
+}
+let myOrder: OrderStatus = OrderStatus.Paid;
+console.log("订单状态:", myOrder);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-enum')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-enum"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-enum" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="22">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>23. 获取类型 (typeof)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>TS里的typeof是直接把已有的JS变量转换成一个TS类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用于偷懒，不想手写一遍对象的类型</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明变量 <code>str = "hello"</code>，用 <code>typeof str</code> 作为一个新变量的类型。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-typeof">// 练习：typeof操作符
+let str = "hello";
+type StrType = typeof str;
+let newStr: StrType = "world";
+console.log(newStr);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-typeof')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-typeof"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-typeof" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="23">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>24. 工具类型：可选 (Partial&lt;T&gt;)</h1>
+                            <p><strong>耗时：</strong>10分钟</p>
+                            <p><strong>概念：</strong>TS提供的魔法包，把一个接口里的所有属性瞬间加上 <code>?</code>。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>不改变原接口，而是生成一个新类型</li>
+                                <li>常用于更新对象的场景（不需要传所有字段）</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>使用 <code>Partial&lt;User&gt;</code> 定义一个空对象 <code>{}</code> 并观察是否报错。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-partial">// 练习：Partial工具类型
+interface User {
+    name: string;
+    age: number;
+}
+type OptionalUser = Partial<User>;
+let update: OptionalUser = { age: 20 };
+console.log(update);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-partial')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-partial"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-partial" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="24">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>25. 工具类型：剔除 (Omit&lt;T, K&gt;)</h1>
+                            <p><strong>耗时：</strong>10分钟</p>
+                            <p><strong>概念：</strong>嫌某个接口的属性太多，想删掉几个生成新类型。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>第一个参数是原类型，第二个是要剔除的属性名</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个商品接口（包含名称、价格、库存），用 Omit 派生一个不含库存的新类型用于展示。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ts-omit">// 练习：Omit工具类型
+interface Product {
+    name: string;
+    price: number;
+    stock: number;
+}
+type ProductDisplay = Omit<Product, "stock">;
+let p: ProductDisplay = { name: "手机", price: 2999 };
+console.log(p);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ts-omit')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ts-omit"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ts-omit" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" class="skip-to-content" onclick="document.querySelector('.code-input').focus(); return false;">跳转到内容</a>
+
+    <div class="modal-overlay guide-modal" id="guideModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGuideModal()" aria-label="关闭">×</button>
+            <div class="guide-header">
+                <h2>欢迎学习 TypeScript</h2>
+                <p>掌握类型系统，写出更健壮的代码</p>
+            </div>
+            <div class="guide-progress">第 <span id="guideStepNum">1</span> / 4 步</div>
+
+            <div class="guide-step active" data-step="1">
+                <h3><span class="step-icon">👋</span> 认识界面</h3>
+                <ul>
+                    <li>顶部显示学习进度（第 X/25 个知识点）</li>
+                    <li>左侧「目录」按钮可展开知识目录</li>
+                    <li>可以使用JS/TS切换按钮切换教程</li>
+                    <li>每个知识点都有代码编辑区和输出区</li>
+                </ul>
+            </div>
+
+            <div class="guide-step" data-step="2">
+                <h3><span class="step-icon">🖱️</span> 基本操作</h3>
+                <ul>
+                    <li>点击「目录」按钮展开/收起侧边栏</li>
+                    <li>点击目录中的任意知识点跳转学习</li>
+                    <li>在代码区输入代码后点击「运行代码」执行</li>
+                    <li>在下方输出区查看运行结果</li>
+                </ul>
+            </div>
+
+            <div class="guide-step" data-step="3">
+                <h3><span class="step-icon">⌨️</span> 快捷键</h3>
+                <div class="key-list">
+                    <kbd>←</kbd> <span>上一知识点</span>
+                    <kbd>→</kbd> <span>下一知识点</span>
+                    <kbd>Ctrl + Enter</kbd> <span>运行代码</span>
+                    <kbd>Esc</kbd> <span>关闭弹窗</span>
+                </div>
+            </div>
+
+            <div class="guide-step" data-step="4">
+                <h3><span class="step-icon">💡</span> 学习建议</h3>
+                <ul>
+                    <li>先理解知识点概念，再动手实践</li>
+                    <li>TS是JS的超集，学会TS能写出更健壮的代码</li>
+                    <li>遇到问题可刷新页面重试</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>💪 坚持就是胜利</strong>
+                    掌握TS类型系统，让你的代码更健壮！
+                </div>
+            </div>
+
+            <div class="guide-footer">
+                <span class="step-indicator">1/4</span>
+                <div class="guide-actions">
+                    <button class="btn-prev" onclick="prevGuideStep()" id="guidePrevBtn"
+                        style="display:none;">上一步</button>
+                    <button class="btn-next" onclick="nextGuideStep()" id="guideNextBtn">下一步</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay congrats-modal" id="congratsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCongratsModal()" aria-label="关闭">×</button>
+            <div class="congrats-icon">🎉</div>
+            <h2 id="congratsTitle">恭喜完成！</h2>
+            <p id="congratsMessage">你已经掌握了全部知识点！</p>
+            <button class="btn-primary" onclick="closeCongratsModal()">继续学习</button>
+        </div>
+    </div>
+
+    <div id="welcomeToast" class="toast">
+        <div class="toast-icon">👋</div>
+        <div class="toast-content">
+            <strong>欢迎来到TS教程</strong>
+            <span>点击「？」查看使用指南</span>
+        </div>
+    </div>
+
+    <div id="shortcutHint" class="shortcut-hint hidden">
+        <kbd>←</kbd> <kbd>→</kbd> 切换知识点 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd> 运行代码
+    </div>
+
+    <script src="babel.min.js"></script>
+
+    <script src="ts-script.js"></script>
+</body>
+
+</html>

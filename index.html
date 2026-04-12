@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS前端教程 - 15天掌握JavaScript</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header class="top-bar">
+        <div class="logo">JS Tutorial</div>
+        <div class="progress-info">
+            <div class="circular-progress">
+                <svg viewBox="0 0 36 36">
+                    <circle class="progress-bg" cx="18" cy="18" r="15.5"></circle>
+                    <circle class="progress-fill" cx="18" cy="18" r="15.5" stroke-dasharray="97.4"
+                        stroke-dashoffset="97.4"></circle>
+                </svg>
+                <span class="progress-text">0%</span>
+            </div>
+            <span class="progress-number"><span class="current-index">1</span> / <span
+                    class="total-count">45</span></span>
+        </div>
+        <div class="nav-buttons">
+            <button class="lang-toggle active" onclick="switchLanguage('js')">JS</button>
+            <button class="lang-toggle" onclick="switchLanguage('ts')">TS</button>
+            <button class="lang-toggle" onclick="switchLanguage('vue')">Vue</button>
+            <button class="menu-toggle" onclick="toggleMenu()">目录</button>
+            <button class="help-btn" onclick="openGuideModal()" aria-label="帮助">?</button>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>知识点目录</h3>
+            <button class="close-btn" onclick="toggleMenu()">X</button>
+        </div>
+        <div class="sidebar-content">
+            <div class="stage">
+                <h4>🟢 阶段一：JS入门（1-21）</h4>
+                <ul>
+                    <li><a href="#" data-index="0" data-stage="1">1. 定义变量 (let)</a></li>
+                    <li><a href="#" data-index="1" data-stage="1">2. 变量赋值 (=)</a></li>
+                    <li><a href="#" data-index="2" data-stage="1">3. 定义常量 (const)</a></li>
+                    <li><a href="#" data-index="3" data-stage="1">4. 引用变量</a></li>
+                    <li><a href="#" data-index="4" data-stage="1">5. 定义数字 (Number)</a></li>
+                    <li><a href="#" data-index="5" data-stage="1">6. 定义字符串 (String)</a></li>
+                    <li><a href="#" data-index="6" data-stage="1">7. 字符串拼接 (+)</a></li>
+                    <li><a href="#" data-index="7" data-stage="1">8. 定义布尔值 (Boolean)</a></li>
+                    <li><a href="#" data-index="8" data-stage="1">9. 严格相等判断 (===)</a></li>
+                    <li><a href="#" data-index="9" data-stage="1">10. 逻辑与/或 (&&/||)</a></li>
+                    <li><a href="#" data-index="10" data-stage="1">11. 单分支判断 (if)</a></li>
+                    <li><a href="#" data-index="11" data-stage="1">12. 双分支判断 (else)</a></li>
+                    <li><a href="#" data-index="12" data-stage="1">13. 定义空数组 ([])</a></li>
+                    <li><a href="#" data-index="13" data-stage="1">14. 数组填入数据</a></li>
+                    <li><a href="#" data-index="14" data-stage="1">15. 读取数组数据</a></li>
+                    <li><a href="#" data-index="15" data-stage="1">16. 定义对象 ({})</a></li>
+                    <li><a href="#" data-index="16" data-stage="1">17. 读取对象属性 (.)</a></li>
+                    <li><a href="#" data-index="17" data-stage="1">18. 定义传统函数</a></li>
+                    <li><a href="#" data-index="18" data-stage="1">19. 调用函数</a></li>
+                    <li><a href="#" data-index="19" data-stage="1">20. 函数传参</a></li>
+                    <li><a href="#" data-index="20" data-stage="1">21. 函数返回值 (return)</a></li>
+                </ul>
+            </div>
+            <div class="stage">
+                <h4>🟡 阶段二：JS进阶（22-32）</h4>
+                <ul>
+                    <li><a href="#" data-index="21" data-stage="2">22. 模板字符串 (${})</a></li>
+                    <li><a href="#" data-index="22" data-stage="2">23. 箭头函数 (=>)</a></li>
+                    <li><a href="#" data-index="23" data-stage="2">24. 箭头函数终极简写</a></li>
+                    <li><a href="#" data-index="24" data-stage="2">25. 数组末尾加数据 (push)</a></li>
+                    <li><a href="#" data-index="25" data-stage="2">26. 遍历数组 (forEach)</a></li>
+                    <li><a href="#" data-index="26" data-stage="2">27. 加工新数组 (map)</a></li>
+                    <li><a href="#" data-index="27" data-stage="2">28. 过滤数组 (filter)</a></li>
+                    <li><a href="#" data-index="28" data-stage="2">29. 对象解构提取</a></li>
+                    <li><a href="#" data-index="29" data-stage="2">30. 数组展开语法 (...)</a></li>
+                    <li><a href="#" data-index="30" data-stage="2">31. DOM: 获取网页元素</a></li>
+                    <li><a href="#" data-index="31" data-stage="2">32. DOM: 监听点击事件</a></li>
+                </ul>
+            </div>
+            <div class="stage">
+                <h4>🔴 阶段三：JS难点（33-45）</h4>
+                <ul>
+                    <li><a href="#" data-index="32" data-stage="3">33. 块级作用域</a></li>
+                    <li><a href="#" data-index="33" data-stage="3">34. 闭包 (Closure)</a></li>
+                    <li><a href="#" data-index="34" data-stage="3">35. 全局里的 this</a></li>
+                    <li><a href="#" data-index="35" data-stage="3">36. 对象里的 this</a></li>
+                    <li><a href="#" data-index="36" data-stage="3">37. 箭头函数中的 this</a></li>
+                    <li><a href="#" data-index="37" data-stage="3">38. 面向对象：定义 Class</a></li>
+                    <li><a href="#" data-index="38" data-stage="3">39. 实例化对象 (new)</a></li>
+                    <li><a href="#" data-index="39" data-stage="3">40. 原型链探秘</a></li>
+                    <li><a href="#" data-index="40" data-stage="3">41. 异步：设置定时器</a></li>
+                    <li><a href="#" data-index="41" data-stage="3">42. 创建一个 Promise</a></li>
+                    <li><a href="#" data-index="42" data-stage="3">43. 兑现 Promise (.then)</a></li>
+                    <li><a href="#" data-index="43" data-stage="3">44. 终极异步写法 (async)</a></li>
+                    <li><a href="#" data-index="44" data-stage="3">45. 终极同步视觉 (await)</a></li>
+                </ul>
+            </div>
+        </div>
+    </aside>
+
+    <main class="slides-container" id="slidesContainer">
+        <div class="slide" data-index="0">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>1. 定义变量 (let)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>声明一个可以装数据的空盒子。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用 <code>let</code> 关键字加名字。</li>
+                                <li>区分大小写。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个名为 <code>playerName</code> 的空变量。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="let-var">// 练习：定义一个名为 playerName 的空变量
+let playerName;
+console.log(playerName);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('let-var')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="let-var"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-let-var" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="1">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>2. 变量赋值 (=)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>把数据放进盒子里。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>=</code> 右边的值赋给左边的变量。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>把数字 <code>100</code> 赋值给 playerName。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="var-assign">// 练习：把数字 100 赋值给 playerName
+let playerName;
+playerName = 100;
+console.log(playerName);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('var-assign')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="var-assign"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-var-assign" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="2">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>3. 定义常量 (const)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>声明一个焊死的盒子，装进去就不能改。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>必须在声明时立刻赋值。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>用 <code>const</code> 声明你的出生年份。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="const-var">// 练习：用 const 声明你的出生年份
+const birthYear = 2000;
+console.log(birthYear);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('const-var')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="const-var"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-const-var" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="3">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>4. 引用变量</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>使用盒子里的数据。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>直接写变量名，不能加引号。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明 <code>a = 5</code>，让 <code>b = a</code>，打印 <code>b</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="ref-var">// 练习：声明 a = 5，让 b = a，打印 b
+let a = 5;
+let b = a;
+console.log(b);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('ref-var')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="ref-var"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-ref-var" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="4">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>5. 定义数字 (Number)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>数学意义上的数字，支持小数。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>直接写，无引号。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义变量 <code>height</code> 为 <code>1.75</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="number-var">// 练习：定义变量 height 为 1.75
+let height = 1.75;
+console.log(height);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('number-var')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="number-var"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-number-var" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="5">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>6. 定义字符串 (String)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>一段文本文字。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>必须用单/双引号包裹。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义字符串 <code>city</code> 赋值为你的所在城市。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="string-var">// 练习：定义字符串 city 赋值为你的所在城市
+let city = "北京";
+console.log(city);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('string-var')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="string-var"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-string-var" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="6">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>7. 字符串拼接 (+)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>将两段文本连在一起。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>只要加号两边有一个是字符串，就是拼接。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>将 <code>"Hello"</code> 和 <code>"World"</code> 用加号拼接。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="string-concat">// 练习：将 "Hello" 和 "World" 用加号拼接
+let result = "Hello" + "World";
+console.log(result);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('string-concat')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="string-concat"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-string-concat" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="7">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>8. 定义布尔值 (Boolean)</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>表示是非对错。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>只有 <code>true</code> 或 <code>false</code>，无引号。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明 <code>isSleeping</code> 为 <code>false</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="boolean-var">// 练习：声明 isSleeping 为 false
+let isSleeping = false;
+console.log(isSleeping);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('boolean-var')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="boolean-var"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-boolean-var" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="8">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>9. 严格相等判断 (===)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>检查左右是否完全一样，值和类型都必须相同。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>===</code>（严格相等）：不仅比较<strong>值</strong>，还比较<strong>数据类型</strong>。</li>
+                                <li>结果返回布尔值 (<code>true</code> 或 <code>false</code>)。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>比较数字 <code>1</code> 和字符串 <code>"1"</code> 是否严格相等。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="comparison">// 练习：比较数字 1 和字符串 "1" 是否严格相等
+let result = (1 === "1");
+console.log("1 === \"1\" 的结果是:", result);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="answer-btn" onclick="showAnswer('comparison')">练习答案</button>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())" data-key="comparison"><span
+                                class="spinner"></span><span class="btn-text">运行代码</span><span
+                                class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-comparison" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="9">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>10. 逻辑与/或 (&&/||)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>连接多个条件。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>&&</code> 两边全真才真。</li>
+                                <li><code>||</code> 一边为真就真。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>测试 <code>(5 > 3) || (1 > 10)</code> 的结果。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="logical-operators">// 练习：测试 (5 > 3) || (1 > 10) 的结果
+let result = (5 > 3) || (1 > 10);
+console.log("(5 > 3) || (1 > 10) 的结果是:", result);
+
+let result2 = (5 > 3) && (1 > 10);
+console.log("(5 > 3) && (1 > 10) 的结果是:", result2);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-logical-operators" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="10">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>11. 单分支判断 (if)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>条件满足才执行代码。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>条件放 <code>()</code> 内，代码放 <code>{}</code> 内。</li>
+                                <li>条件结果必须是布尔值。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>写个 if，当 <code>money > 10</code> 打印 "买水"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="if-single">// 练习：写个 if，当 money > 10 打印 "买水"
+let money = 15;
+if (money > 10) {
+    console.log("买水");
+}</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-if-single" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="11">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>12. 双分支判断 (else)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>紧跟 if，当 if 条件不满足时执行。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>不需要写条件。</li>
+                                <li>if 条件满足走 if，else 条件不满足走 else。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>接上题，钱不够时 else 打印 "忍着"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="if-else">// 练习：接上题，钱不够时 else 打印 "忍着"
+let money = 5;
+if (money > 10) {
+    console.log("买水");
+} else {
+    console.log("忍着");
+}</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-if-else" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="12">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>13. 定义空数组 ([])</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>声明一个有顺序的长条格子。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用中括号 <code>[]</code> 包裹。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义空数组 <code>backpack</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="array-empty">// 练习：定义空数组 backpack
+let backpack = [];
+console.log(backpack);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-array-empty" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="13">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>14. 数组填入数据</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>初始化时塞入多个值。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>逗号隔开。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义包含 3 个水果名字的数组。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="array-push">// 练习：定义包含3个水果名字的数组
+let fruits = ["苹果", "香蕉", "橘子"];
+console.log(fruits);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-array-push" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="14">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>15. 读取数组数据</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>按位置拿数据。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>索引从 <code>0</code> 开始。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>打印水果数组的第 2 个水果（索引是 1）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="array-read">// 练习：打印水果数组的第2个水果（索引是1）
+let fruits = ["苹果", "香蕉", "橘子"];
+console.log(fruits[1]);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-array-read" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="15">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>16. 定义对象 ({})</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>声明一个带标签的多抽屉柜子。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>键: 值键值对形式。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义 <code>car</code> 对象，包含 <code>color</code> 属性。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="object-define">// 练习：定义 car 对象，包含 color 属性
+let car = { color: "红色" };
+console.log(car);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-object-define" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="16">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>17. 读取对象属性 (.)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>提取特定标签的值。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>变量名 + 英文句号 + 标签名。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>打印 <code>car.color</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="object-read">// 练习：打印 car.color
+let car = { color: "红色" };
+console.log(car.color);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-object-read" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="17">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>18. 定义传统函数</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>制定并打包一套动作。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>存起来，不主动调用就不执行。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个函数 <code>sayHi</code>，打印 "Hi"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="function-define">// 练习：定义一个 sayHi 函数
+function sayHi() {
+    console.log("Hi");
+}
+sayHi();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-function-define" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="18">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>19. 调用函数</h1>
+                            <p><strong>耗时：</strong>2分钟</p>
+                            <p><strong>概念：</strong>触发动作。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>函数名加上括号 <code>()</code>。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>调用你的 <code>sayHi()</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="function-call">// 练习：调用 sayHi()
+function sayHi() {
+    console.log("Hi");
+}
+sayHi();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-function-call" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="19">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>20. 函数传参</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>执行动作时递入外部材料。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>括号里设变量接收。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义函数 <code>showName(name)</code> 并传入你的名字调用。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="function-param">// 练习：定义 showName(name) 并传入名字调用
+function showName(name) {
+    console.log("我是" + name);
+}
+showName("小明");</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-function-param" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="20">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>21. 函数返回值 (return)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>动作执行完，吐出一个结果。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>遇到 <code>return</code> 立刻结束函数。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>写个函数返回数字 100，并用变量接收它。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="function-return">// 练习：写个函数返回数字 100
+function getNumber() {
+    return 100;
+}
+let num = getNumber();
+console.log(num);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-function-return" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="21">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>22. 模板字符串 (${})</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>优雅地在文字中插变量。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用反引号 <code>`</code>，变量用 <code>${}</code>。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明变量 <code>n = "苹果"</code>，用模板打印 "我吃苹果"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="template-string">// 练习：用模板字符串打印 "我吃苹果"
+let n = "苹果";
+console.log(`我吃${n}`);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-template-string" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="22">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>23. 箭头函数 (=>)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>更简短的函数写法。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>省略 <code>function</code> 关键字。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>将上阶段的 <code>getOne</code> 改写为箭头函数。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="arrow-fn">// 练习：将 getOne 改写为箭头函数
+const getOne = () => 1;
+console.log(getOne());</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-arrow-fn" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="23">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>24. 箭头函数终极简写</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>单行代码直接返回结果。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>省略 <code>{}</code> 和 <code>return</code>。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>写一个箭头函数，接收 <code>x</code>，返回 <code>x * 2</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="arrow-ultimate">// 练习：写一个箭头函数，返回 x * 2
+const double = (x) => x * 2;
+console.log(double(5));</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-arrow-ultimate" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="24">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>25. 数组末尾加数据 (push)</h1>
+                            <p><strong>耗时：</strong>3分钟</p>
+                            <p><strong>概念：</strong>往格子里追加东西。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>原数组会被改变。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>新建空数组，push 进去两个数字。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="array-push-method">// 练习：新建空数组，push进去两个数字
+let arr = [];
+arr.push(10);
+arr.push(20);
+console.log(arr);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-array-push-method" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="25">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>26. 遍历数组 (forEach)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>数组每个元素都执行一次给定函数。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>内部接收一个箭头函数。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>用 forEach 打印 <code>['A', 'B']</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="foreach">// 练习：用 forEach 打印 ['A', 'B']
+['A', 'B'].forEach(item => console.log(item));</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-foreach" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="26">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>27. 加工新数组 (map)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>将原数组每个元素变形，装入新数组返回。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>长度不变，原数组不变。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>把数组 <code>[10, 20]</code> 用 map 全部减半。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="map">// 练习：把 [10, 20] 用 map 全部减半
+let nums = [10, 20];
+let halves = nums.map(n => n / 2);
+console.log(halves);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-map" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="27">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>28. 过滤数组 (filter)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>扔掉不符合条件的元素，生成新数组。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>return true 就保留，false 就扔掉。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>从 <code>[1, 2, 3, 4]</code> 过滤出大于 2 的数字。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="filter">// 练习：从 [1, 2, 3, 4] 过滤出大于 2 的数字
+let nums = [1, 2, 3, 4];
+let big = nums.filter(n => n > 2);
+console.log(big);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-filter" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="28">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>29. 对象解构提取</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>快速把对象的属性拿出来变独立变量。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>{ 属性名 } = 对象</code>。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>声明对象 <code>{ x: 10, y: 20 }</code>，解构出 y。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="destruct">// 练习：解构对象中的 y
+const point = { x: 10, y: 20 };
+const { y } = point;
+console.log(y);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-destruct" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="29">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>30. 数组展开语法 (...)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>剥掉外壳，把里面元素全拿出来。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>常用于数组合并。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>用 <code>...</code> 把 <code>[1]</code> 和 <code>[2]</code> 组合成 <code>[1, 2]</code>。
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="spread">// 练习：用 ... 合并两个数组
+const arr1 = [1];
+const arr2 = [2];
+const combined = [...arr1, ...arr2];
+console.log(combined);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-spread" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="30">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>31. DOM: 获取网页元素</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>在 JS 里拿到网页上的标签。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>用 CSS 选择器语法找元素。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>在控制台尝试获取 <code>body</code> 标签。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="dom-query">// 练习：获取 body 标签
+// 注意：这个需要在浏览器环境中运行
+let body = document.body;
+console.log("获取到 body 元素:", body.tagName);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-dom-query" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="31">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>32. DOM: 监听点击事件</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>盯住元素，被点击就执行代码。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>addEventListener('click', 函数)</code>。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>（脑内演练）写出绑定点击事件的骨架代码。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="dom-event-listener">// 练习：模拟点击事件绑定
+const btn = {
+    addEventListener: function(event, fn) {
+        console.log(`已绑定 ${event} 事件`);
+        fn();
+    }
+};
+btn.addEventListener('click', () => console.log("按钮被点击了！"));</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-dom-event-listener" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="32">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>33. 块级作用域</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>大括号 <code>{}</code> 是一堵墙。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>墙内用 let 声明的变量，墙外访问不到。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>在 <code>if (true) { let a = 5; }</code> 外面打印 <code>a</code> 看看报错。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="block-scope">// 练习：理解块级作用域
+if (true) {
+    let a = 5;
+    console.log("块内可以访问 a:", a);
+}
+console.log("块外访问 a 会报错");
+// 取消注释下面这行看看报错:
+// console.log(a);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-block-scope" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="33">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>34. 闭包 (Closure)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>函数携带了它诞生时的"背包"（环境变量）。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>内层函数 return 出去后，依然能访问外层变量。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>理解 counter 为何多次执行时，i 不会重置而是递增。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="closure-demo">// 练习：理解闭包
+function make() {
+    let i = 0;
+    return () => i++;
+}
+let count = make();
+console.log(count());
+console.log(count());
+console.log(count());</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-closure-demo" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="34">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>35. 全局里的 this</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>this 像一个代词"我"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>在普通环境里，它指向 <code>window</code>（浏览器大环境）。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>在浏览器控制台直接输入 <code>this</code> 回车。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="this-global">// 练习：理解全局 this
+// 在全局环境中，this 指向 window（浏览器环境）
+console.log("全局 this 指向 window:", typeof window !== "undefined");
+console.log("this === window:", this === window);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-this-global" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="35">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>36. 对象里的 this</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>谁调用了函数，this 就指向谁。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>obj.func()</code>，this 就是 obj。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>创建对象 dog，在方法里用 this 打印自己的名字。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="this-obj">// 练习：对象里的 this
+let dog = {
+    name: "旺财",
+    sayHi: function() {
+        console.log("我是" + this.name);
+    }
+};
+dog.sayHi();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-this-obj" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="36">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>37. 箭头函数中的 this</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>箭头函数天生没有 this，它会往外找。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>不要把对象的方法写成箭头函数。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>对比刚才的 dog 对象，把它改成箭头函数试试看。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="this-arrow">// 练习：箭头函数中的 this（注意 this 的指向）
+let obj = {
+    name: "测试",
+    // 箭头函数没有自己的 this，会往外找
+    sayHi: () => {
+        console.log("箭头函数 this.name:", this.name);
+    }
+};
+obj.sayHi();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-this-arrow" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="37">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>38. 面向对象：定义 Class</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>制造对象的"图纸/模具"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><code>class</code> 关键字首字母大写。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个 <code>Car</code> 类，里面写一个 <code>drive()</code> 方法。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="class-define">// 练习：定义 Car 类
+class Car {
+    drive() {
+        console.log("开车出发！");
+    }
+}
+let car = new Car();
+car.drive();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-class-define" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="38">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>39. 实例化对象 (new)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>用图纸造出真正的实体。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>必须加 <code>new</code> 关键字调用 class。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>new 出一辆刚才定义的 Car 并调用 drive。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="new-instance">// 练习：new 出 Car 并调用 drive
+class Car {
+    drive() {
+        console.log("开车出发！");
+    }
+}
+let myCar = new Car();
+myCar.drive();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-new-instance" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="39">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>40. 原型链探秘</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>对象身上找不到方法，就顺着链条找祖宗。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>所有数组之所以有 push，是因为它们的祖宗 Array 提供了。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>在控制台执行数组的 <code>__proto__</code> 查看方法。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="prototype-chain">// 练习：理解原型链
+let arr = [];
+console.log("数组的 __proto__ 指向 Array.prototype:", arr.__proto__ === Array.prototype);
+console.log("Array.prototype 的 __proto__ 指向 Object.prototype:", Array.prototype.__proto__ === Object.prototype);
+console.log("数组可以调用 push 方法（继承自原型链）:", typeof arr.push);</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-prototype-chain" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="40">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>41. 异步：设置定时器</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>延迟执行代码（异步的最基本体现）。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>JS 不会等它，而是挂在后台，自己先往下走。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>观察并理解为什么下面那行代码先打印出来。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="settimeout">// 练习：理解 setTimeout 是异步的
+console.log("先执行这行");
+setTimeout(() => {
+    console.log("后执行（等1秒）");
+}, 1000);
+console.log("最后执行");</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-settimeout" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="41">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>42. 创建一个 Promise</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>签发一张代表未来的兑换券。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>内部接收 resolve (成功) 和 reject (失败) 两个开关。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>照抄一遍上面这行代表承诺的代码。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="create-promise">// 练习：创建一个 Promise
+let p = new Promise((resolve) => {
+    resolve("数据");
+});
+console.log("Promise 创建完成");</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-create-promise" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="42">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>43. 兑现 Promise (.then)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>拿着兑换券去领未来的结果。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>只有内部调了 <code>resolve()</code>，<code>.then</code> 才会触发。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>结合上一条，打印出承诺返回的 "数据"。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="promise-then">// 练习：用 .then 获取 Promise 结果
+let p = new Promise((resolve) => {
+    resolve("数据");
+});
+p.then((res) => console.log("收到结果:", res));</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-promise-then" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="43">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>44. 终极异步写法 (async)</h1>
+                            <p><strong>耗时：</strong>5分钟</p>
+                            <p><strong>概念：</strong>把一个函数标记为"包含耗时操作"。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li>放在 function 或者 <code>()</code> 前面。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>定义一个空的箭头函数，并在前面加上 <code>async</code>。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="async-function">// 练习：定义一个 async 函数
+const task = async () => {
+    console.log("我是 async 函数");
+};
+console.log("async 函数返回:", task());</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-async-function" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-index="44">
+            <div class="slide-content">
+                <div class="left-panel">
+                    <div class="concept-section">
+                        <div class="section-header" onclick="toggleSection(this)">
+                            <span class="section-title">概念讲解</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <div class="section-content">
+                            <h1>45. 终极同步视觉 (await)</h1>
+                            <p><strong>耗时：</strong>8分钟</p>
+                            <p><strong>概念：</strong>暂停！等耗时操作完了再走下一步。</p>
+                            <p><strong>细节理解：</strong></p>
+                            <ul>
+                                <li><strong>只能在 async 函数里使用</strong>，直接拿到 Promise 的结果，不用 <code>.then</code>。</li>
+                            </ul>
+                            <p><strong>练习：</strong></p>
+                            <ul>
+                                <li>深刻理解：await 把异步硬生生逼成了同步（从上到下执行）。</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="code-section">
+                        <div class="section-header" onclick="toggleCodeSection(this)">
+                            <span class="section-title">代码编辑器</span>
+                            <span class="toggle-icon">-</span>
+                        </div>
+                        <textarea class="code-input" data-key="await-demo">// 练习：用 async/await 写法
+async function getData() {
+    let p = new Promise((resolve) => {
+        setTimeout(() => resolve("完成"), 100);
+    });
+    let result = await p;
+    console.log("收到结果:", result);
+}
+getData();</textarea>
+                    </div>
+                </div>
+                <div class="right-panel">
+                    <div class="output-header">
+                        <span>运行结果</span>
+                        <button class="run-btn" onclick="runCode(getCurrentKey())"><span class="spinner"></span><span
+                                class="btn-text">运行代码</span><span class="loading-text">运行中...</span></button>
+                        <button class="rerun-btn" onclick="runCode(getCurrentKey())">重新运行</button>
+                    </div>
+                    <div class="console-output" id="output-await-demo" role="log" aria-live="polite"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <a href="#" class="skip-to-content" onclick="document.querySelector('.code-input').focus(); return false;">跳转到内容</a>
+
+    <!-- 帮助教程模态框 -->
+    <div class="modal-overlay guide-modal" id="guideModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeGuideModal()" aria-label="关闭">×</button>
+            <div class="guide-header">
+                <h2>欢迎学习 JavaScript</h2>
+                <p>15天掌握JS基础，开启编程之旅</p>
+            </div>
+            <div class="guide-progress">第 <span id="guideStepNum">1</span> / 4 步</div>
+
+            <!-- 步骤 1 - 认识界面 -->
+            <div class="guide-step active" data-step="1">
+                <h3><span class="step-icon">👋</span> 认识界面</h3>
+                <ul>
+                    <li>顶部显示学习进度（第 X/15 个知识点）</li>
+                    <li>左侧「目录」按钮可展开知识目录</li>
+                    <li>右侧「❓」帮助按钮可查看本教程</li>
+                    <li>每个知识点都有代码编辑区和输出区</li>
+                </ul>
+            </div>
+
+            <!-- 步骤 2 - 基本操作 -->
+            <div class="guide-step" data-step="2">
+                <h3><span class="step-icon">🖱️</span> 基本操作</h3>
+                <ul>
+                    <li>点击「目录」按钮展开/收起侧边栏</li>
+                    <li>点击目录中的任意知识点跳转学习</li>
+                    <li>在代码区输入代码后点击「运行代码」执行</li>
+                    <li>在下方输出区查看运行结果</li>
+                </ul>
+            </div>
+
+            <!-- 步骤 3 - 快捷键 -->
+            <div class="guide-step" data-step="3">
+                <h3><span class="step-icon">⌨️</span> 快捷键</h3>
+                <div class="key-list">
+                    <kbd>←</kbd> <span>上一知识点</span>
+                    <kbd>→</kbd> <span>下一知识点</span>
+                    <kbd>Ctrl + Enter</kbd> <span>运行代码</span>
+                    <kbd>Esc</kbd> <span>关闭弹窗</span>
+                </div>
+            </div>
+
+            <!-- 步骤 4 - 学习建议 -->
+            <div class="guide-step" data-step="4">
+                <h3><span class="step-icon">💡</span> 学习建议</h3>
+                <ul>
+                    <li>先理解知识点概念，再动手实践</li>
+                    <li>完成全部 15 个知识点即可入门 JS</li>
+                    <li>遇到问题可刷新页面重试</li>
+                </ul>
+                <div class="tip-box">
+                    <strong>💪 坚持就是胜利</strong>
+                    每天学习几个知识点，15天后你将掌握JavaScript基础！
+                </div>
+            </div>
+
+            <div class="guide-footer">
+                <span class="step-indicator">1/4</span>
+                <div class="guide-actions">
+                    <button class="btn-prev" onclick="prevGuideStep()" id="guidePrevBtn"
+                        style="display:none;">上一步</button>
+                    <button class="btn-next" onclick="nextGuideStep()" id="guideNextBtn">下一步</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 阶段完成祝贺模态框 -->
+    <div class="modal-overlay congrats-modal" id="congratsModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCongratsModal()" aria-label="关闭">×</button>
+            <div class="congrats-icon">🎉</div>
+            <h2 id="congratsTitle">阶段一完成！</h2>
+            <p id="congratsMessage">继续加油，你已经掌握了JS入门知识！</p>
+            <button class="btn-continue" onclick="closeCongratsModal()">继续学习</button>
+        </div>
+    </div>
+
+    <!-- 欢迎提示 -->
+    <div class="welcome-toast" id="welcomeToast">欢迎开始学习之旅！按 → 开始第一课</div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

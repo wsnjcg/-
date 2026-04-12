@@ -1,0 +1,2443 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vue3教程 - 快速掌握Vue3核心概念</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+      .preview-section {
+        margin-top: 12px;
+        border: 2px dashed var(--border-color);
+        border-radius: 8px;
+        padding: 12px;
+        background: var(--bg-secondary);
+        min-height: 120px;
+      }
+      .preview-section:empty::before {
+        content: '先写代码，再点击"运行预览"看效果';
+        color: var(--text-light);
+        font-size: 13px;
+      }
+      .preview-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      .preview-title {
+        font-weight: 600;
+        color: var(--accent-color);
+        font-size: 14px;
+      }
+      .preview-badge {
+        background: linear-gradient(135deg, #42b883, #35495e);
+        color: white;
+        font-size: 11px;
+        padding: 3px 8px;
+        border-radius: 10px;
+      }
+      .preview-content {
+        background: white;
+        border-radius: 6px;
+        padding: 12px;
+        min-height: 80px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      .preview-content h1,
+      .preview-content h2,
+      .preview-content h3 {
+        color: #2c3e50;
+        margin: 8px 0;
+      }
+      .preview-content p {
+        color: #34495e;
+        margin: 6px 0;
+      }
+      .preview-content button {
+        background: linear-gradient(135deg, #42b883, #358e65);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 4px;
+      }
+      .preview-content button:hover {
+        transform: translateY(-1px);
+      }
+      .preview-content input,
+      .preview-content textarea {
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        padding: 6px 10px;
+        font-size: 14px;
+        margin: 4px;
+      }
+      .preview-content input:focus {
+        outline: none;
+        border-color: #42b883;
+      }
+      .preview-content .card {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        margin: 10px 0;
+      }
+      .preview-content .box {
+        width: 60px;
+        height: 60px;
+        margin: 10px;
+        border-radius: 8px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+      .preview-content .red {
+        background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+      }
+      .preview-content .blue {
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+      }
+      .preview-content .green {
+        background: linear-gradient(135deg, #43e97b, #38f9d7);
+      }
+      .preview-content ul,
+      .preview-content ol {
+        padding-left: 24px;
+        margin: 10px 0;
+      }
+      .preview-content li {
+        margin: 6px 0;
+        color: #34495e;
+      }
+      .preview-error {
+        background: #fff5f5;
+        border: 1px solid #feb2b2;
+        color: #c53030;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+      .preview-success {
+        animation: flashGreen 0.5s ease;
+      }
+      @keyframes flashGreen {
+        0%,
+        100% {
+          background: var(--bg-secondary);
+        }
+        50% {
+          background: #f0fff4;
+        }
+      }
+      .run-preview-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2) !important;
+      }
+      .output-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .output-tab {
+        padding: 6px 14px;
+        border-radius: 6px;
+        font-size: 13px;
+        cursor: pointer;
+        background: var(--bg-secondary);
+        color: var(--text-light);
+        border: 1px solid transparent;
+        transition: all 0.2s;
+      }
+      .output-tab:hover {
+        background: var(--bg-primary);
+      }
+      .output-tab.active {
+        background: var(--accent-color);
+        color: white;
+      }
+      .tab-content {
+        display: none;
+      }
+      .tab-content.active {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="top-bar">
+      <div class="logo">Vue3 Tutorial</div>
+      <div class="progress-info">
+        <div class="circular-progress">
+          <svg viewBox="0 0 36 36">
+            <circle class="progress-bg" cx="18" cy="18" r="15.5"></circle>
+            <circle
+              class="progress-fill"
+              cx="18"
+              cy="18"
+              r="15.5"
+              stroke-dasharray="97.4"
+              stroke-dashoffset="97.4"
+            ></circle>
+          </svg>
+          <span class="progress-text">0%</span>
+        </div>
+        <span class="progress-number"
+          ><span class="current-index">1</span> /
+          <span class="total-count">23</span></span
+        >
+      </div>
+      <div class="nav-buttons">
+        <button class="lang-toggle" onclick="switchLanguage('js')">JS</button>
+        <button class="lang-toggle" onclick="switchLanguage('ts')">TS</button>
+        <button class="lang-toggle active" onclick="switchLanguage('vue')">
+          Vue
+        </button>
+        <button class="menu-toggle" onclick="toggleMenu()">目录</button>
+        <button class="help-btn" onclick="openGuideModal()" aria-label="帮助">
+          ?
+        </button>
+      </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <h3>知识点目录</h3>
+        <button class="close-btn" onclick="toggleMenu()">X</button>
+      </div>
+      <div class="sidebar-content">
+        <div class="stage">
+          <h4>🟢 阶段一：Vue3入门（1-9）</h4>
+          <ul>
+            <li>
+              <a href="#" data-index="0" data-stage="1">1. 单文件组件 (SFC)</a>
+            </li>
+            <li>
+              <a href="#" data-index="1" data-stage="1">2. 响应式状态 (ref)</a>
+            </li>
+            <li>
+              <a href="#" data-index="2" data-stage="1"
+                >3. 对象响应式 (reactive)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="3" data-stage="1">4. 模板插值 ({{ }})</a>
+            </li>
+            <li>
+              <a href="#" data-index="4" data-stage="1"
+                >5. 属性绑定 (v-bind/:)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="5" data-stage="1">6. 事件监听 (v-on/@)</a>
+            </li>
+            <li>
+              <a href="#" data-index="6" data-stage="1"
+                >7. 双向绑定 (v-model)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="7" data-stage="1">8. 条件渲染 (v-if)</a>
+            </li>
+            <li>
+              <a href="#" data-index="8" data-stage="1">9. 列表渲染 (v-for)</a>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h4>🟣 阶段二：Vue3进阶（10-17）</h4>
+          <ul>
+            <li>
+              <a href="#" data-index="9" data-stage="2"
+                >10. 计算属性 (computed)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="10" data-stage="2">11. 侦听器 (watch)</a>
+            </li>
+            <li>
+              <a href="#" data-index="11" data-stage="2"
+                >12. 加载完毕钩子 (onMounted)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="12" data-stage="2"
+                >13. 获取DOM元素 (ref)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="13" data-stage="2">14. 引入子组件</a>
+            </li>
+            <li>
+              <a href="#" data-index="14" data-stage="2"
+                >15. 父传子 (defineProps)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="15" data-stage="2"
+                >16. 子传父 (defineEmits)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="16" data-stage="2">17. 组件插槽 (slot)</a>
+            </li>
+          </ul>
+        </div>
+        <div class="stage">
+          <h4>🔴 阶段三：Vue3难点（18-23）</h4>
+          <ul>
+            <li>
+              <a href="#" data-index="17" data-stage="3"
+                >18. 组合式函数 (Composables)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="18" data-stage="3">19. 解构丢失响应式</a>
+            </li>
+            <li>
+              <a href="#" data-index="19" data-stage="3"
+                >20. 拯救解构 (toRefs)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="20" data-stage="3"
+                >21. 祖孙通信 (provide/inject)</a
+              >
+            </li>
+            <li>
+              <a href="#" data-index="21" data-stage="3">22. Vue Router 路由</a>
+            </li>
+            <li>
+              <a href="#" data-index="22" data-stage="3">23. Pinia 状态管理</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <main class="slides-container" id="slidesContainer">
+      <div class="slide" data-index="0">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>1. 单文件组件 (SFC &lt;script setup&gt;)</h1>
+                <p>
+                  <strong>概念：</strong>把一个页面的逻辑、结构、样式写在一个
+                  .vue 文件里。
+                </p>
+                <p>
+                  <strong>细节：</strong>加了 setup
+                  后，定义的变量和函数模板可以直接用，不用 return。
+                </p>
+                <p>
+                  <strong>练习：</strong>创建一个 App.vue，在 script setup
+                  里写个变量，在 template 里显示出来。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-sfc">
+// App.vue
+<script setup>
+let msg = "Hello Vue3";
+</script>
+<template>
+  <div>{{ msg }}</div>
+</template></textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-sfc')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-sfc')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-sfc"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-sfc">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="1">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>2. 基础响应式状态 (ref)</h1>
+                <p><strong>概念：</strong>声明一个"会引起页面更新"的变量。</p>
+                <p>
+                  <strong>细节：</strong>在 JS 中读取和修改必须加
+                  .value，在模板里用不需要加。
+                </p>
+                <p>
+                  <strong>练习：</strong>用 ref 定义一个 age 变量，初始值为
+                  18，并在下一行把它改成 19。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-ref">
+import { ref } from "vue";
+let age = ref(18);
+age.value = 19;
+console.log("age:", age.value);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-ref')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-ref')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-ref"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-ref">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="2">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>3. 对象响应式状态 (reactive)</h1>
+                <p>
+                  <strong>概念：</strong>专门用来包装对象/数组的响应式盒子。
+                </p>
+                <p>
+                  <strong>细节：</strong
+                  >只能装对象，不能装基础类型。用的时候不需要 .value。
+                </p>
+                <p>
+                  <strong>练习：</strong>用 reactive 定义一个 car 对象，包含
+                  brand 和 price。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-reactive">
+import { reactive } from "vue";
+let car = reactive({
+  brand: "宝马",
+  price: 300000
+});
+car.price++;
+console.log(car.brand, car.price);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-reactive')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-reactive')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-reactive"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-reactive">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="3">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>4. 模板插值 ({{ }})</h1>
+                <p>
+                  <strong>概念：</strong>把 JS 变量里的文本抠出来，贴到 HTML
+                  页面上。
+                </p>
+                <p><strong>细节：</strong>双大括号里可以写简单的 JS 表达式。</p>
+                <p>
+                  <strong>练习：</strong>在模板里写一个 {{ }}，判断如果 count >
+                  10 显示"达标"，否则显示"未达标"。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-interpolation">
+// 模拟 Vue 模板渲染
+let count = 8;
+let result = count > 10 ? "达标" : "未达标";
+console.log("count =", count, "->", result);
+
+count = 15;
+result = count > 10 ? "达标" : "未达标";
+console.log("count =", count, "->", result);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-interpolation')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-interpolation')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-interpolation"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div
+              class="tab-content preview-tab"
+              id="preview-vue3-interpolation"
+            >
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="4">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>5. 属性绑定 (v-bind 或 :)</h1>
+                <p>
+                  <strong>概念：</strong>让 HTML 标签的属性也能读取 JS 变量。
+                </p>
+                <p><strong>细节：</strong>通常简写为一个英文冒号 :。</p>
+                <p>
+                  <strong>练习：</strong>定义一个变量 myColor =
+                  'red'，然后把它绑定给一个 div 的 class 属性。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-v-bind">
+// 模拟 v-bind:class
+let myColor = "red";
+let classBinding = 'class="' + myColor + '"';
+console.log("生成的属性:", classBinding);
+
+// 模拟多class绑定
+let isActive = true;
+let classes = ["box", isActive ? "active" : "", myColor].filter(Boolean).join(" ");
+console.log("合并class:", classes);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-v-bind')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-v-bind')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-v-bind"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-v-bind">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="5">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>6. 事件监听 (v-on 或 @)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >监听网页上的点击、输入等事件，触发函数。
+                </p>
+                <p><strong>细节：</strong>通常简写为 @。</p>
+                <p>
+                  <strong>练习：</strong>写一个按钮，点击时调用 sayHi 函数打印
+                  "Hi"。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-v-on">
+// 模拟事件监听
+function sayHi() {
+  console.log("Hi");
+}
+
+// 模拟按钮点击
+console.log("模拟点击按钮...");
+sayHi();</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-v-on')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-v-on')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-v-on"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-v-on">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="6">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>7. 表单双向绑定 (v-model)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >数据变了输入框跟着变，输入框打字了数据也跟着变（双向同步）。
+                </p>
+                <p><strong>细节：</strong>极其常用于 input、select。</p>
+                <p>
+                  <strong>练习：</strong>写一个输入框绑定
+                  keyword，并实时显示你敲的字。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-v-model">
+// 模拟 v-model 双向绑定
+let keyword = "";
+
+// 模拟用户输入
+function onInput(value) {
+  keyword = value;
+  console.log("数据更新:", keyword);
+}
+
+onInput("前端");
+onInput("Vue3");
+onInput("入门教程");
+console.log("最终keyword:", keyword);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-v-model')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-v-model')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-v-model"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-v-model">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="7">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>8. 条件渲染 (v-if / v-else)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >根据布尔值决定要不要在页面上画这个标签。
+                </p>
+                <p>
+                  <strong>细节：</strong>条件为 false 时，该 HTML 标签会被销毁。
+                </p>
+                <p>
+                  <strong>练习：</strong>定义 show =
+                  ref(true)，加一个按钮切换真假，并用 v-if 控制文本显示。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-v-if">
+// 模拟 v-if 条件渲染
+let show = true;
+
+function toggle() {
+  show = !show;
+  console.log("切换show:", show);
+}
+
+console.log("show =", show, "-> 显示内容");
+toggle();
+console.log("show =", show, "-> 隐藏内容");
+toggle();
+console.log("show =", show, "-> 显示内容");</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-v-if')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-v-if')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-v-if"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-v-if">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="8">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>9. 列表渲染 (v-for)</h1>
+                <p>
+                  <strong>概念：</strong>把数组里的数据遍历出来，生成一排一样的
+                  HTML 标签。
+                </p>
+                <p>
+                  <strong>细节：</strong>必须带上 :key（通常绑定数据的唯一
+                  id）。
+                </p>
+                <p>
+                  <strong>练习：</strong>定义一个包含3个水果名字的数组，用 v-for
+                  渲染成 li 列表。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-v-for">
+// 模拟 v-for 列表渲染
+let fruits = ["苹果", "香蕉", "橙子"];
+
+console.log("生成的li列表:");
+fruits.forEach((fruit, index) => {
+  console.log(`<li key="${index}">${fruit}</li>`);
+});</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-v-for')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-v-for')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-v-for"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-v-for">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="9">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>10. 计算属性 (computed)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >根据已有数据算出一个新数据。只要依赖的旧数据变了，它自动跟着变。
+                </p>
+                <p>
+                  <strong>细节：</strong
+                  >它有缓存。如果依赖没变，用一万次也不会重新算。
+                </p>
+                <p>
+                  <strong>练习：</strong>定义 firstName 和 lastName，用 computed
+                  拼接出完整的 fullName。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-computed">
+// 模拟 computed 计算属性
+let firstName = "张";
+let lastName = "三";
+
+// 计算属性 fullName（带缓存）
+let fullNameCache = null;
+let fullNameDeps = [firstName, lastName];
+
+function getFullName() {
+  if (fullNameCache !== null && 
+      fullNameDeps[0] === firstName && 
+      fullNameDeps[1] === lastName) {
+    console.log("(使用缓存)");
+    return fullNameCache;
+  }
+  console.log("(重新计算)");
+  fullNameCache = firstName + lastName;
+  fullNameDeps = [firstName, lastName];
+  return fullNameCache;
+}
+
+console.log(getFullName());
+console.log(getFullName());
+lastName = "四";
+console.log(getFullName());</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <button class="answer-btn" onclick="showAnswer('vue3-computed')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-computed')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-computed"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-computed">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="10">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>11. 侦听器 (watch)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >死死盯住某个数据，一旦它发生变化，就立刻执行一段逻辑。
+                </p>
+                <p>
+                  <strong>细节：</strong
+                  >常用来在数据变化时发网络请求或存入本地缓存。
+                </p>
+                <p>
+                  <strong>练习：</strong>侦听 keyword 输入框数据，只要字变了就
+                  console.log。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-watch">
+// 模拟 watch 侦听器
+let keyword = "";
+let oldKeyword = "";
+
+function watch(source, callback) {
+  return function(newVal, oldVal) {
+    if (newVal !== oldVal) {
+      callback(newVal, oldVal);
+    }
+  };
+}
+
+const watcher = watch(keyword, (newVal, oldVal) => {
+  console.log("搜索:", newVal);
+});
+
+// 模拟输入
+keyword = "前端";
+watcher(keyword, oldKeyword);
+oldKeyword = keyword;
+
+keyword = "Vue";
+watcher(keyword, oldKeyword);
+oldKeyword = keyword;
+
+keyword = "教程";
+watcher(keyword, oldKeyword);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-watch')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-watch')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-watch"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-watch">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="11">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>12. 页面加载完毕钩子 (onMounted)</h1>
+                <p>
+                  <strong>概念：</strong>Vue
+                  把页面画完并且贴到浏览器上的那一刻，触发这个函数。
+                </p>
+                <p>
+                  <strong>细节：</strong
+                  >组件生命周期中最常用的一个，常在这里发送首次数据的 API 请求。
+                </p>
+                <p>
+                  <strong>练习：</strong>导入 onMounted，并在里面写一个
+                  setTimeout，2秒后修改 msg 的值。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-onMounted">
+// 模拟 onMounted 钩子
+console.log("组件挂载开始...");
+
+// 模拟 onMounted
+function onMounted(callback) {
+  setTimeout(callback, 100);
+}
+
+onMounted(() => {
+  console.log("组件挂载完毕了！");
+  
+  // 模拟2秒后修改
+  setTimeout(() => {
+    console.log("2秒后：msg已修改");
+  }, 2000);
+});
+
+console.log("后续代码执行...");</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-onMounted')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-onMounted')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-onMounted"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-onMounted">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="12">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>13. 获取 DOM 元素 (Template Refs)</h1>
+                <p>
+                  <strong>概念：</strong>替代原生 JS 的
+                  document.getElementById。
+                </p>
+                <p>
+                  <strong>细节：</strong>JS 里定义一个同名的空 ref，HTML
+                  标签上加上 ref="名字"，等 onMounted 后就能拿到。
+                </p>
+                <p>
+                  <strong>练习：</strong>拿到 input 的元素，并在 onMounted
+                  中调用它的 focus() 方法。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-template-refs">
+// 模拟 Template Refs
+let myInput = null;
+
+// 模拟 onMounted
+function onMounted(callback) {
+  setTimeout(callback, 100);
+}
+
+// 模拟获取DOM元素
+function querySelector(ref) {
+  if (ref === "myInput") {
+    return {
+      focus: function() {
+        console.log("input元素调用了focus()");
+      }
+    };
+  }
+  return null;
+}
+
+// 等组件挂载后获取
+onMounted(() => {
+  myInput = querySelector("myInput");
+  myInput?.focus();
+});</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-template-refs')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-template-refs')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-template-refs"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div
+              class="tab-content preview-tab"
+              id="preview-vue3-template-refs"
+            >
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="13">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>14. 引入子组件</h1>
+                <p>
+                  <strong>概念：</strong>像搭积木一样，把别的 .vue
+                  文件当作自定义 HTML 标签引进来用。
+                </p>
+                <p>
+                  <strong>细节：</strong>直接 import，不用注册，模板里直接写。
+                </p>
+                <p>
+                  <strong>练习：</strong>新建一个 Button.vue
+                  文件，然后在主文件里引入并使用它。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-import-component">
+// 模拟组件引入
+console.log("引入子组件:");
+console.log("import MyHeader from './MyHeader.vue'");
+console.log("");
+console.log("注册组件（setup中无需注册）:");
+console.log("// 直接使用");
+console.log("<MyHeader />");
+console.log("");
+console.log("子组件会被渲染到对应位置");</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-import-component')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-import-component')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-import-component"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div
+              class="tab-content preview-tab"
+              id="preview-vue3-import-component"
+            >
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="14">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>15. 父传子属性 (defineProps)</h1>
+                <p><strong>概念：</strong>外面的大组件给里面的小组件递数据。</p>
+                <p>
+                  <strong>细节：</strong>宏函数，直接调用即可。结合 TS
+                  使用更佳！
+                </p>
+                <p>
+                  <strong>练习：</strong>让 Button.vue 接收一个 text
+                  (字符串)，在按钮里显示这个 text。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-defineProps">
+// 模拟 defineProps 父传子
+// 子组件 Button.vue
+const props = defineProps({
+  text: String,
+  count: Number
+});
+
+console.log("接收到的props:", props);
+console.log("按钮文字:", props.text || "默认文字");</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-defineProps')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-defineProps')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-defineProps"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-defineProps">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="15">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>16. 子传父事件 (defineEmits)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >小组件里面发生了动作（比如被点击），大喊一声通知外面的大组件。
+                </p>
+                <p>
+                  <strong>细节：</strong
+                  >定义好"喊叫"的事件名，需要时触发它，大组件用 @ 监听。
+                </p>
+                <p>
+                  <strong>练习：</strong>在 Button.vue 被点击时，触发一个叫
+                  btnClick 的事件，父组件监听并打印。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-defineEmits">
+// 模拟 defineEmits 子传父
+const emit = defineEmits(['btnClick']);
+
+function handleClick() {
+  console.log("按钮被点击了！");
+  emit('btnClick', { id: 1 });
+}
+
+// 父组件监听
+console.log("父组件: @btnClick='handleParentClick'");
+console.log("");
+console.log("模拟子组件触发:");
+handleClick();</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-defineEmits')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-defineEmits')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-defineEmits"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-defineEmits">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="16">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>17. 组件插槽 (slot)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >子组件挖个坑，父组件用的时候可以往坑里填任意 HTML 内容。
+                </p>
+                <p><strong>细节：</strong>slot 就是占位符。</p>
+                <p>
+                  <strong>练习：</strong>写一个 Card 组件，用 slot
+                  接收外部传入的文章内容。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-slot">
+// 模拟 slot 插槽
+// 子组件 Card.vue
+const slotContent = "这是一篇文章的内容";
+
+console.log("子组件 Card.vue:");
+console.log('<div class="card"><slot>默认内容</slot></div>');
+console.log("");
+console.log("渲染结果:");
+console.log('<div class="card">' + slotContent + '</div>');
+console.log("");
+console.log("父组件传入自定义内容:");
+const customContent = "<strong>加粗的文章标题</strong>";
+console.log('<div class="card">' + customContent + '</div>');</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-slot')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-slot')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-slot"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-slot">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="17">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>18. 提取组合式函数 (Composables/Hooks)</h1>
+                <p>
+                  <strong>概念：</strong>把跟某个功能相关的
+                  ref、watch、onMounted 统统打包到一个独立的 JS/TS 文件里。
+                </p>
+                <p>
+                  <strong>细节：</strong>通常以 use 开头。这是 Vue 3
+                  最强大的代码复用手段。
+                </p>
+                <p>
+                  <strong>练习：</strong>写一个 useCounter，里面有 count 和 add
+                  方法，在不同组件里导入使用。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-composables">
+// 模拟 Composables (useCounter)
+let count = 0;
+const add = () => {
+  count++;
+  console.log("count:", count);
+};
+
+console.log("组件A使用:");
+add();
+add();
+console.log("组件B使用:");
+add();
+console.log("count是共享状态:", count);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-composables')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-composables')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-composables"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-composables">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="18">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>19. 解构丢失响应式陷阱</h1>
+                <p>
+                  <strong>概念：</strong>如果你把 reactive
+                  里的属性单独拿出来当普通变量，它就丧失了"魔力"。
+                </p>
+                <p>
+                  <strong>细节：</strong>只能通过 user.age 访问，不能 let { age
+                  } = user。
+                </p>
+                <p>
+                  <strong>练习：</strong>尝试解构一个 reactive
+                  对象并在模板里渲染，观察页面是否刷新。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-destructuring">
+// 模拟 reactive 解构丢失响应式
+let user = { name: "Tom", age: 18 };
+
+// 错误做法：解构
+let { age } = user;
+console.log("解构出来的age:", age);
+age = 20;
+console.log("修改age为20");
+console.log("user.age:", user.age, "(未改变!)");
+
+// 正确做法：直接访问
+user.age = 25;
+console.log("直接修改user.age为25");
+console.log("user.age:", user.age, "(改变了!)");</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-destructuring')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-destructuring')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-destructuring"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div
+              class="tab-content preview-tab"
+              id="preview-vue3-destructuring"
+            >
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="19">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>20. 拯救解构 (toRefs)</h1>
+                <p>
+                  <strong>概念：</strong>把 reactive
+                  对象的每一个抽屉都变成独立的 ref 盒子。
+                </p>
+                <p><strong>细节：</strong>专门用来解决上一条的问题。</p>
+                <p>
+                  <strong>练习：</strong>用 toRefs
+                  修复解构代码，让解构出来的数据也能响应式更新页面。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-toRefs">
+// 模拟 toRefs 拯救解构
+let user = { name: "Tom", age: 18 };
+
+// 模拟 toRefs：将每个属性变成 ref
+let ageRef = { value: 18 };
+ageRef.value = 20;
+console.log("ageRef.value:", ageRef.value);
+console.log("user.age:", user.age);
+
+// 通过 ref 访问
+console.log("通过 ref 间接修改:");
+ageRef.value = 25;
+console.log("ageRef.value:", ageRef.value);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-toRefs')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-toRefs')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-toRefs"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-toRefs">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="20">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>21. 祖孙跨级通信 (provide / inject)</h1>
+                <p>
+                  <strong>概念：</strong
+                  >爷爷组件直接把数据"空投"给孙子组件，跳过中间的儿子组件。
+                </p>
+                <p>
+                  <strong>细节：</strong>上层用 provide 提供数据，下层用 inject
+                  接收数据。
+                </p>
+                <p>
+                  <strong>练习：</strong>在 App.vue provide
+                  一个主题色变量，在嵌套三层的最深子组件里拿到它。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-provide-inject">
+// 模拟 provide / inject 跨级通信
+const context = {};
+
+// 爷爷组件
+function provide(key, value) {
+  context[key] = value;
+  console.log(`爷爷provide('${key}', ${value})`);
+}
+
+// 孙子组件
+function inject(key) {
+  console.log(`孙子inject('${key}') -> 拿到:`, context[key]);
+  return context[key];
+}
+
+// 使用
+provide('money', 100);
+provide('theme', 'dark');
+provide('userName', 'Tom');
+
+inject('money');
+inject('theme');
+inject('userName');</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button
+                class="answer-btn"
+                onclick="showAnswer('vue3-provide-inject')"
+              >
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-provide-inject')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-provide-inject"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div
+              class="tab-content preview-tab"
+              id="preview-vue3-provide-inject"
+            >
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="21">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>22. Vue Router 路由基础</h1>
+                <p><strong>概念：</strong>掌管页面跳转的"导航员"。</p>
+                <p>
+                  <strong>细节：</strong>useRouter
+                  负责执行动作（比如跳走），useRoute 负责获取当前信息。
+                </p>
+                <p>
+                  <strong>练习：</strong>记住 Router 是动作（push），Route
+                  是信息（path/params）。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-router">
+// 模拟 Vue Router
+const router = {
+  currentPath: "/home",
+  push(path) {
+    console.log(`跳转页面: ${this.currentPath} -> ${path}`);
+    this.currentPath = path;
+  }
+};
+
+const route = {
+  get path() {
+    return router.currentPath;
+  },
+  params: { id: 1 },
+  query: { name: "Tom" }
+};
+
+console.log("当前路径:", route.path);
+router.push("/user/profile");
+console.log("跳转后路径:", route.path);
+console.log("路由参数:", route.params);
+console.log("查询参数:", route.query);</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-router')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-router')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-router"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-router">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide" data-index="22">
+        <div class="slide-content">
+          <div class="left-panel">
+            <div class="concept-section">
+              <div class="section-header" onclick="toggleSection(this)">
+                <span class="section-title">概念讲解</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <div class="section-content">
+                <h1>23. Pinia 状态管理基础</h1>
+                <p>
+                  <strong>概念：</strong
+                  >全局的数据大仓库。所有组件都可以随时存取里面的数据，不用一层层传。
+                </p>
+                <p>
+                  <strong>细节：</strong>Pinia 就是把组件里的 ref 和 function
+                  写到了全局文件里。
+                </p>
+                <p>
+                  <strong>练习：</strong>在组件里 import 并调用
+                  useUserStore()，在模板上展示全局仓库里的名字。
+                </p>
+              </div>
+            </div>
+            <div class="code-section">
+              <div class="section-header" onclick="toggleCodeSection(this)">
+                <span class="section-title">代码编辑器</span>
+                <span class="toggle-icon">-</span>
+              </div>
+              <textarea class="code-input" data-key="vue3-pinia">
+// 模拟 Pinia Store
+const userStore = {
+  name: "Tom",
+  changeName() {
+    this.name = this.name === "Tom" ? "Jerry" : "Tom";
+    console.log("name changed to:", this.name);
+  }
+};
+
+console.log("组件A读取:", userStore.name);
+console.log("组件B读取:", userStore.name);
+console.log("");
+console.log("组件A修改名字:");
+userStore.changeName();
+console.log("组件A读取:", userStore.name);
+console.log("组件B读取:", userStore.name, "(也是最新的!)");</textarea
+              >
+            </div>
+          </div>
+          <div class="right-panel">
+            <div class="output-header">
+              <span>运行结果</span>
+              <div class="output-tabs">
+                <button
+                  class="output-tab active"
+                  onclick="switchOutputTab('console', this)"
+                >
+                  控制台
+                </button>
+                <button
+                  class="output-tab"
+                  onclick="switchOutputTab('preview', this)"
+                >
+                  可视化
+                </button>
+              </div>
+              <button class="answer-btn" onclick="showAnswer('vue3-pinia')">
+                练习答案
+              </button>
+              <button
+                class="run-btn run-preview-btn"
+                onclick="runPreview('vue3-pinia')"
+              >
+                运行预览
+              </button>
+            </div>
+            <div
+              class="tab-content console-tab active"
+              id="output-vue3-pinia"
+              role="log"
+              aria-live="polite"
+            ></div>
+            <div class="tab-content preview-tab" id="preview-vue3-pinia">
+              <div class="preview-section"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <a
+      href="#"
+      class="skip-to-content"
+      onclick="
+        document.querySelector('.code-input').focus();
+        return false;
+      "
+      >跳转到内容</a
+    >
+
+    <div class="modal-overlay guide-modal" id="guideModal">
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          onclick="closeGuideModal()"
+          aria-label="关闭"
+        >
+          ×
+        </button>
+        <div class="guide-header">
+          <h2>欢迎学习 Vue3</h2>
+          <p>掌握现代前端框架，写出更优雅的代码</p>
+        </div>
+        <div class="guide-progress">
+          第 <span id="guideStepNum">1</span> / 4 步
+        </div>
+
+        <div class="guide-step active" data-step="1">
+          <h3><span class="step-icon">👋</span> 认识界面</h3>
+          <ul>
+            <li>顶部显示学习进度（第 X/23 个知识点）</li>
+            <li>左侧「目录」按钮可展开知识目录</li>
+            <li>可以使用 JS/TS/Vue 切换按钮切换教程</li>
+            <li>每个知识点都有代码编辑区和输出区</li>
+          </ul>
+        </div>
+
+        <div class="guide-step" data-step="2">
+          <h3><span class="step-icon">🖱️</span> 基本操作</h3>
+          <ul>
+            <li>点击「目录」按钮展开/收起侧边栏</li>
+            <li>点击目录中的任意知识点跳转学习</li>
+            <li>在代码区输入代码后点击「运行代码」执行</li>
+            <li>在下方输出区查看运行结果</li>
+          </ul>
+        </div>
+
+        <div class="guide-step" data-step="3">
+          <h3><span class="step-icon">⌨️</span> 快捷键</h3>
+          <div class="key-list">
+            <kbd>←</kbd> <span>上一知识点</span> <kbd>→</kbd>
+            <span>下一知识点</span> <kbd>Ctrl + Enter</kbd>
+            <span>运行代码</span> <kbd>Esc</kbd> <span>关闭弹窗</span>
+          </div>
+        </div>
+
+        <div class="guide-step" data-step="4">
+          <h3><span class="step-icon">💡</span> 学习建议</h3>
+          <ul>
+            <li>先理解知识点概念，再动手实践</li>
+            <li>Vue3 是目前最流行的前端框架之一</li>
+            <li>组合式 API (script setup) 是主流写法</li>
+          </ul>
+          <div class="tip-box">
+            <strong>💪 坚持就是胜利</strong>
+            掌握 Vue3，让你的前端开发更高效！
+          </div>
+        </div>
+
+        <div class="guide-footer">
+          <span class="step-indicator">1/4</span>
+          <div class="guide-actions">
+            <button
+              class="btn-prev"
+              onclick="prevGuideStep()"
+              id="guidePrevBtn"
+              style="display: none"
+            >
+              上一步
+            </button>
+            <button
+              class="btn-next"
+              onclick="nextGuideStep()"
+              id="guideNextBtn"
+            >
+              下一步
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay congrats-modal" id="congratsModal">
+      <div class="modal-content">
+        <button
+          class="modal-close"
+          onclick="closeCongratsModal()"
+          aria-label="关闭"
+        >
+          ×
+        </button>
+        <div class="congrats-icon">🎉</div>
+        <h2 id="congratsTitle">恭喜完成！</h2>
+        <p id="congratsMessage">你已经掌握了全部知识点！</p>
+        <button class="btn-primary" onclick="closeCongratsModal()">
+          继续学习
+        </button>
+      </div>
+    </div>
+
+    <div id="welcomeToast" class="toast">
+      <div class="toast-icon">👋</div>
+      <div class="toast-content">
+        <strong>欢迎来到Vue3教程</strong>
+        <span>点击「？」查看使用指南</span>
+      </div>
+    </div>
+
+    <div id="shortcutHint" class="shortcut-hint hidden">
+      <kbd>←</kbd> <kbd>→</kbd> 切换知识点 · <kbd>Ctrl</kbd>+<kbd>Enter</kbd>
+      运行代码
+    </div>
+
+    <!-- 引入 Vue3 运行时 -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <script src="vue3-script.js"></script>
+  </body>
+</html>
